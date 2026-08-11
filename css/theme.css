@@ -1,0 +1,399 @@
+/* =========================================================
+   SOGI-Therm Kft. — theme.css
+   Loads AFTER tailwind.css. Brand-specific, reusable component
+   styles live here instead of long utility chains in the HTML.
+   Anything here wins over Tailwind because of load order.
+   ========================================================= */
+
+:root {
+  --navy: #1B3A66;
+  --navy-dark: #122544;
+  --skyblue: #5B9BD5;
+  --gold: #E0A458;
+  --cream: #F7F4EE;
+  --ink: #23262B;
+  --grey: rgb(51, 50, 50);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Work Sans", sans-serif;
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+/* ---------- Top info bar ---------- */
+
+
+.topbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+ 
+.topbar .max-w-6xl {
+  padding-top: 0.5rem;
+  padding-bottom: 1.5rem;
+}
+
+/* ---------- Floating nav ---------- */
+/* Sits just below the topbar, dipping down slightly to overlap
+   its bottom edge by a fixed amount — not centered on the seam,
+   or it swallows the whole topbar height. */
+
+.header-wrap {
+  position: relative;
+  z-index: 40;
+}
+
+.floating-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  transform: translateY(-22px);
+  z-index: 50;
+  pointer-events: none;
+}
+
+.floating-nav .nav-shell {
+  pointer-events: auto;
+  background-color: var(--navy);
+  box-shadow: 0 10px 30px rgba(18, 37, 68, 0.3);
+}
+
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+.mobile-nav {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  background-color: var(--navy-dark);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(18, 37, 68, 0.3);
+  padding: 0.5rem 1.25rem 1.25rem;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--gold);
+  color: var(--navy-dark);
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-gold:hover {
+  background-color: #c4863a;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid var(--navy);
+  color: var(--navy);
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--navy);
+  color: var(--cream);
+}
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid var(--cream);
+  color: var(--cream);
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline-light:hover {
+  background-color: var(--cream);
+  color: var(--navy);
+}
+
+/* ---------- Section heading eyebrow ---------- */
+
+.eyebrow {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  color: var(--skyblue);
+  margin-bottom: 0.5rem;
+}
+
+.section-heading {
+  max-width: 40rem;
+}
+
+/* ---------- Signature motif: radiator fin lines ---------- */
+/* Echoes the ribbed radiator body in the logo. Used as a very
+   low-opacity background texture behind the About section. */
+
+.fin-pattern {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--navy) 0px,
+    var(--navy) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+  pointer-events: none;
+}
+
+/* ---------- Hero carousel ---------- */
+
+.hero-carousel {
+  position: relative;
+  min-height: 640px;
+  height: 90vh;
+  max-height: 820px;
+  overflow: hidden;
+  background-color: var(--navy-dark);
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 37, 68, 0.75) 0%, rgba(18, 37, 68, 0.55) 55%, rgba(18, 37, 68, 0.8) 100%);
+}
+
+.hero-slide-content {
+  position: relative;
+  text-align: center;
+  max-width: 48rem;
+  padding: 0 1.5rem;
+}
+
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background-color: rgba(247, 244, 238, 0.12);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+  z-index: 10;
+}
+
+.hero-arrow svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.hero-arrow:hover {
+  background-color: rgba(247, 244, 238, 0.25);
+}
+
+.hero-arrow-prev {
+  left: 1.5rem;
+}
+
+.hero-arrow-next {
+  right: 1.5rem;
+}
+
+.hero-dots {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.6rem;
+  z-index: 10;
+}
+
+.hero-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background-color: rgba(247, 244, 238, 0.35);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-dot.is-active {
+  background-color: var(--gold);
+  transform: scale(1.2);
+}
+
+@media (max-width: 640px) {
+  .hero-arrow {
+    display: none;
+  }
+}
+
+/* ---------- Service cards ---------- */
+
+.service-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(27, 58, 102, 0.08);
+  border-radius: 6px;
+  padding: 1.75rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.service-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 6px;
+  background-color: rgba(91, 155, 213, 0.12);
+  color: var(--navy);
+}
+
+.icon-badge svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ---------- Process steps ---------- */
+
+.step-num {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+/* ---------- Coverage area pills ---------- */
+
+.area-pill {
+  padding: 0.4rem 1rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(27, 58, 102, 0.15);
+  border-radius: 999px;
+}
+
+/* ---------- Contact cards ---------- */
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(27, 58, 102, 0.08);
+  border-radius: 6px;
+  transition: border-color 0.2s ease;
+}
+
+.contact-card:hover {
+  border-color: var(--gold);
+}
+
+/* ---------- Contact map ---------- */
+
+.map-frame-wrap {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(27, 58, 102, 0.08);
+  min-height: 320px;
+}
+
+.map-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+  display: block;
+  filter: grayscale(1) contrast(1.05) brightness(1.02);
+  transition: filter 0.3s ease;
+}
+
+.map-frame:hover,
+.map-frame:focus {
+  filter: grayscale(0.15) contrast(1) brightness(1);
+}
+
+/* ---------- Accessibility ---------- */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+  .map-frame {
+    transition: none;
+  }
+}
